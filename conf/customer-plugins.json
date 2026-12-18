@@ -1,0 +1,13 @@
+{
+  "menu": [],
+  "editor": [
+    {
+      "name": "Hello World",
+      "src": "/external-plugins/demo-plugin/hello-world-plugin.js",
+      "icon": "waving_hand",
+      "active": true,
+      "requireDoc": true
+    }
+  ],
+  "validator": []
+}
