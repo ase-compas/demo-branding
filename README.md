@@ -8,7 +8,7 @@ Surfaces are a light green. Primary is dark green: the app bar, inactive editor 
 
 ## Build
 
-From this directory:
+From this directory. The build downloads `@compas-bearingpoint-plugins/demo-theme@1.0.1` from the npm registry and serves `index.js` at `/external-plugins/demo-theme/index.js`.
 
 ```sh
 docker build -t demo-branding .
