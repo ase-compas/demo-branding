@@ -22,6 +22,10 @@ docker run --rm -p 8080:8080 --name demo-branding demo-branding
 
 Open [http://localhost:8080](http://localhost:8080).
 
+## Allowed script hosts
+
+`nginx/csp-script-origins.txt` replaces `/etc/nginx/csp-script-origins.txt` from the base image. The list is unchanged. One `https://host` per line, no path. Add or remove a line to allow another domain for scripts, styles, images, media, and plugin JSON, then rebuild.
+
 Stop the container with Ctrl+C. A detached container (`docker run -d`) stops with `docker stop demo-branding`.
 
 Set the theme under **Settings → Theme**: System default, Light, or Dark. The landing screenshots below are Light and Dark. The IED screenshot is Light.
