@@ -2,7 +2,7 @@
 
 Smallest possible CoMPAS OpenSCD distribution with a custom customer brand.
 
-The image is [`lfenergy/compas-open-scd:v0.44.0.21`](https://hub.docker.com/r/lfenergy/compas-open-scd/tags) with one file added: `customer-branding.css`, copied to `/usr/share/nginx/html/css/customer-branding.css`. The base image already links that stylesheet.
+The image is [`lfenergy/compas-open-scd:v0.44.0.29`](https://hub.docker.com/r/lfenergy/compas-open-scd/tags) plus the customer brand, the Hello World plug-in, and a rebuilt `sw.js`. The base image already links `customer-branding.css`.
 
 Surfaces are a light green. Primary is dark green: the app bar, inactive editor tabs, and focused fields. Secondary is pink: the landing actions and the active editor tab. In dark mode the app bar stays dark green, the page turns deep green, and secondary shifts to a lighter pink so labels stay readable.
 
@@ -13,6 +13,8 @@ From this directory:
 ```sh
 docker build -t demo-branding .
 ```
+
+The build copies the base site, lays the customer files on top, and runs Workbox 6.6.1. `workbox-config.cjs` precaches `assets/**`, `external-plugins/**/*.{js,css,json}`, `conf/**`, `css/**`, `google/**`, `img/**`, `polyfill/**`, `init-js/**`, plus the root HTML, manifest, and icons. A file larger than 10 MB is left out. Opening `/` offline serves `index.html`.
 
 ## Run
 
